@@ -42,11 +42,11 @@ export function ConnectAgent({ deckId, onClose }: { deckId: string; onClose: () 
         {fresh && <p className="mt-3 rounded-lg border border-sage/50 bg-sage/10 p-2 text-sm">Copy it now, it is shown once: <code className="break-all">{fresh}</code></p>}
 
         <h3 className="mt-5 text-xs font-medium uppercase tracking-wide text-muted">Claude Code</h3>
-        <pre className="mt-1 overflow-x-auto rounded-lg border border-line bg-card p-3 text-xs"><code>{cmd}</code></pre>
+        <pre tabIndex={0} aria-label="Command (scrollable)" className="mt-1 overflow-x-auto rounded-lg border border-line bg-card p-3 text-xs"><code>{cmd}</code></pre>
         <button onClick={() => void copy("cmd", cmd)} className="mt-1 text-xs underline">{copied === "cmd" ? "Copied" : "Copy command"}</button>
 
         <h3 className="mt-4 text-xs font-medium uppercase tracking-wide text-muted">Any MCP client (JSON)</h3>
-        <pre className="mt-1 overflow-x-auto rounded-lg border border-line bg-card p-3 text-xs"><code>{json}</code></pre>
+        <pre tabIndex={0} aria-label="JSON config (scrollable)" className="mt-1 overflow-x-auto rounded-lg border border-line bg-card p-3 text-xs"><code>{json}</code></pre>
         <button onClick={() => void copy("json", json)} className="mt-1 text-xs underline">{copied === "json" ? "Copied" : "Copy JSON"}</button>
 
         <p className="mt-4 text-xs text-muted">Most MCP clients can skip the token: add the URL and sign in with your Musubi account when prompted (OAuth via Clerk). Tokens are for headless agents.</p>
