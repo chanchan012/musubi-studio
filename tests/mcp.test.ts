@@ -42,3 +42,23 @@ describe("mcp http auth", () => {
     expect(res.headers.get("www-authenticate")).toContain("/.well-known/oauth-protected-resource/api/mcp");
   });
 });
+
+describe("mcp http transport", () => {
+  const init = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2099-01-01", capabilities: {}, clientInfo: { name: "c", version: "0" } } };
+  const headers = { "content-type": "application/json", accept: "application/json, text/event-stream" };
+  it("accepts a client that sends a protocol version newer than the SDK knows", async () => {
+    const { serve } = await import("@/server/routes/mcp");
+    const call = (body: unknown, extra: Record<string, string> = {}) =>
+      serve(new Request("https://x.test/api/mcp", { method: "POST", headers: { ...headers, ...extra }, body: JSON.stringify(body) }), buildMcpServer({ userId: "u", tokenName: "t" }));
+    const r1 = await call(init, { "mcp-protocol-version": "2099-01-01" });
+    expect(r1.status).toBe(200);
+    const r2 = await call({ jsonrpc: "2.0", id: 2, method: "tools/list" }, { "mcp-protocol-version": "2099-01-01" });
+    expect(r2.status).toBe(200);
+    expect(JSON.stringify(await r2.json())).toContain("create_flashcards_batch");
+  });
+  it("answers GET with 405 instead of an SSE stream", async () => {
+    const { serve } = await import("@/server/routes/mcp");
+    const r = await serve(new Request("https://x.test/api/mcp", { method: "GET", headers: { accept: "text/event-stream" } }), buildMcpServer({ userId: "u", tokenName: "t" }));
+    expect(r.status).toBe(405);
+  });
+});
