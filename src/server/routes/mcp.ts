@@ -21,12 +21,12 @@ const SUPPORTED_VERSIONS = new Set(SUPPORTED_PROTOCOL_VERSIONS);
 
 /** Clients may send an `MCP-Protocol-Version` newer than this SDK knows. The server is stateless and negotiates in `initialize`,
  *  so replace an unknown header value with the latest we support instead of letting the transport answer 400. */
-export function normalizeProtocolHeader(req: Request): Request {
-  const v = req.headers.get("mcp-protocol-version");
-  if (v === null || SUPPORTED_VERSIONS.has(v)) return req;
-  const headers = new Headers(req.headers);
-  headers.set("mcp-protocol-version", LATEST_PROTOCOL_VERSION);
-  return new Request(req, { headers });
+export function normalizeHeaders(h: Headers): Headers {
+  const v = h.get("mcp-protocol-version");
+  if (v === null || SUPPORTED_VERSIONS.has(v)) return h;
+  const out = new Headers(h);
+  out.set("mcp-protocol-version", LATEST_PROTOCOL_VERSION);
+  return out;
 }
 
 export async function serve(req: Request, server: McpServer) {
@@ -38,9 +38,12 @@ export async function serve(req: Request, server: McpServer) {
     });
   }
   const original = req;
+  // Rebuild a plain Request from the buffered body: the Worker/Next wrapper request can hand the transport an unreadable stream.
+  const text = req.method === "POST" ? await req.text() : undefined;
+  const forward = new Request(req.url, { method: req.method, headers: normalizeHeaders(req.headers), body: text });
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
-  const res = await transport.handleRequest(normalizeProtocolHeader(req));
+  const res = await transport.handleRequest(forward);
   if (res.status >= 400) {
     // Diagnostics for failed client connects (no credentials logged).
     const body = await res.clone().text().catch(() => "");
@@ -51,6 +54,7 @@ export async function serve(req: Request, server: McpServer) {
       contentType: original.headers.get("content-type"),
       accept: original.headers.get("accept"),
       hasSession: original.headers.has("mcp-session-id"),
+      bodyBytes: text?.length ?? 0,
       body: body.slice(0, 300),
     }));
   }
@@ -84,7 +88,8 @@ async function authed(req: Request): Promise<Who | null> {
 }
 
 async function handle(req: Request) {
-  const who = await authed(req);
+  // Auth reads headers only. Keep it away from the body so the MCP transport gets an intact stream.
+  const who = await authed(new Request(req.url, { method: "GET", headers: req.headers }));
   if (!who) {
     return new Response(JSON.stringify({ error: "unauthorized" }), {
       status: 401,
