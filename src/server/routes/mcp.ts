@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { createClerkClient } from "@clerk/backend";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS } from "@modelcontextprotocol/sdk/types.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { buildMcpServer } from "../mcp";
 import { verifyToken } from "../mcp-tokens";
@@ -16,10 +17,44 @@ export function metadataUrl(req: Request) {
   return `${new URL(req.url).origin}/.well-known/oauth-protected-resource/api/mcp`;
 }
 
-async function serve(req: Request, server: McpServer) {
+const SUPPORTED_VERSIONS = new Set(SUPPORTED_PROTOCOL_VERSIONS);
+
+/** Clients may send an `MCP-Protocol-Version` newer than this SDK knows. The server is stateless and negotiates in `initialize`,
+ *  so replace an unknown header value with the latest we support instead of letting the transport answer 400. */
+export function normalizeProtocolHeader(req: Request): Request {
+  const v = req.headers.get("mcp-protocol-version");
+  if (v === null || SUPPORTED_VERSIONS.has(v)) return req;
+  const headers = new Headers(req.headers);
+  headers.set("mcp-protocol-version", LATEST_PROTOCOL_VERSION);
+  return new Request(req, { headers });
+}
+
+export async function serve(req: Request, server: McpServer) {
+  // Stateless server: there is no server-initiated stream. Say so (405) instead of holding an SSE stream the Worker would cancel.
+  if (req.method === "GET") {
+    return new Response(JSON.stringify({ jsonrpc: "2.0", error: { code: -32000, message: "Method not allowed: this server is stateless, use POST" }, id: null }), {
+      status: 405,
+      headers: { "content-type": "application/json", Allow: "POST, DELETE" },
+    });
+  }
+  const original = req;
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   await server.connect(transport);
-  return transport.handleRequest(req);
+  const res = await transport.handleRequest(normalizeProtocolHeader(req));
+  if (res.status >= 400) {
+    // Diagnostics for failed client connects (no credentials logged).
+    const body = await res.clone().text().catch(() => "");
+    console.error("mcp transport rejected request", JSON.stringify({
+      status: res.status,
+      method: original.method,
+      protocol: original.headers.get("mcp-protocol-version"),
+      contentType: original.headers.get("content-type"),
+      accept: original.headers.get("accept"),
+      hasSession: original.headers.has("mcp-session-id"),
+      body: body.slice(0, 300),
+    }));
+  }
+  return res;
 }
 
 type Who = { userId: string; name: string; rateKey: string };
