@@ -7,7 +7,7 @@ import { assertDeckRole } from "./auth";
 import { createFlashcards, createMcqs, updateItem, weakTopics } from "./items";
 import { notifyItemsChanged } from "./liveblocks";
 import { critiqueDistractors, flashcardInput, itemPatch, mcqInput } from "@/lib/item-schemas";
-import { deckIdFromKey } from "@/lib/r2";
+import { checkDiagramKey } from "./diagram-key";
 
 type Ctx = { userId: string; tokenName: string };
 const text = (v: unknown) => ({ content: [{ type: "text" as const, text: typeof v === "string" ? v : JSON.stringify(v) }] });
@@ -57,7 +57,8 @@ export function buildMcpServer(ctx: Ctx): McpServer {
     inputSchema: { deckId, itemId: z.string().uuid(), r2Key: z.string().max(500) },
   }, async ({ deckId: d, itemId, r2Key }) => {
     if (!(await can(d, "editor"))) return fail("forbidden: editor access required");
-    if (r2Key.includes("..") || deckIdFromKey(r2Key) !== d) return fail("r2Key must live under this deck's prefix");
+    const keyError = await checkDiagramKey(d, r2Key, async (k) => (await import("@/lib/r2-binding")).exists(k));
+    if (keyError) return fail(keyError);
     const r = await updateItem(d, itemId, { diagramKey: r2Key });
     if (!r) return fail("item not found");
     await notifyItemsChanged(d, by, 1);
