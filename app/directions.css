@@ -1,0 +1,57 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Shared: browser surfaces carry the design */
+html[data-direction] ::selection { background: var(--seal); color: var(--paper); }
+html[data-direction] :focus-visible { outline: 2px solid var(--seal-ink); outline-offset: 2px; }
+html[data-direction] body { font-family: var(--font-body); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+html[data-direction] h1, html[data-direction] h2, html[data-direction] h3 { font-family: var(--font-display); text-wrap: balance; }
+html[data-direction] kbd, html[data-direction] code { font-family: var(--font-mono, ui-monospace, monospace); }
+
+/* A · Washi — editorial paper, sumi ink, hanko vermilion */
+html[data-direction="washi"] {
+  color-scheme: light;
+  --paper: #f5f0e6; --ink: #1c1a16; --card: #fbf8f1; --line: #d9d1bf; --muted: #665f51;
+  --seal: #c23b22; --seal-ink: #a82e17; --seal-fill: #a82e17; --sage: #3c6b4f; --sage-fill: #3c6b4f;
+  --font-display: "Fraunces Variable", Georgia, serif; --font-body: "Instrument Sans Variable", system-ui, sans-serif;
+  --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px; --radius-xl: 6px; --radius-2xl: 8px;
+}
+html[data-direction="washi"] h1 { font-weight: 560; letter-spacing: -0.025em; font-variation-settings: "opsz" 144; }
+html[data-direction="washi"] h2, html[data-direction="washi"] h3 { font-weight: 600; letter-spacing: -0.015em; }
+html[data-direction="washi"] .shadow-\[0_1px_0_var\(--line\)\,0_12px_30px_-18px_rgba\(20\,20\,19\,0\.35\)\] { box-shadow: none; }
+
+/* B · Lamp — late-night study desk: deep blue-black, amber lamplight, mono numerals */
+html[data-direction="lamp"] {
+  color-scheme: dark;
+  --paper: #0e1014; --ink: #e9e6df; --card: #151920; --line: #272c37; --muted: #959cab;
+  --seal: #f2b24a; --seal-ink: #f2b24a; --seal-fill: #f2b24a; --sage: #67d19e; --sage-fill: #2a8a62;
+  --font-display: "Geist Variable", system-ui, sans-serif; --font-body: "Geist Variable", system-ui, sans-serif; --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 10px; --radius-2xl: 12px;
+}
+html[data-direction="lamp"] h1 { font-weight: 620; letter-spacing: -0.035em; }
+html[data-direction="lamp"] h2, html[data-direction="lamp"] h3 { font-weight: 600; letter-spacing: -0.02em; }
+html[data-direction="lamp"] .bg-seal-fill { color: #17120a !important; }
+html[data-direction="lamp"] .bg-ink { color: #0e1014; }
+html[data-direction="lamp"] .shadow-\[0_1px_0_var\(--line\)\,0_12px_30px_-18px_rgba\(20\,20\,19\,0\.35\)\] { box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgba(242,178,74,0.25); }
+html[data-direction="lamp"] .tabular, html[data-direction="lamp"] .tabular-nums { font-family: var(--font-mono); }
+
+/* C · Sticker — bright study lab: cream, black outlines, flat sticker colours */
+html[data-direction="sticker"] {
+  color-scheme: light;
+  --paper: #fff4dc; --ink: #111111; --card: #ffffff; --line: #111111; --muted: #4b473d;
+  --seal: #ff5a36; --seal-ink: #b93214; --seal-fill: #cf3a17; --sage: #12714a; --sage-fill: #12714a;
+  --c-lemon: #ffd84d; --c-sky: #8fd0ff; --c-lilac: #d3c2ff; --c-mint: #a8f0c6;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif; --font-body: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 16px; --radius-2xl: 20px;
+}
+html[data-direction="sticker"] h1 { font-weight: 780; letter-spacing: -0.035em; line-height: 1.02; }
+html[data-direction="sticker"] h2, html[data-direction="sticker"] h3 { font-weight: 720; letter-spacing: -0.02em; }
+html[data-direction="sticker"] .border { border-width: 2px; }
+html[data-direction="sticker"] .rounded-xl { box-shadow: 4px 4px 0 var(--ink); }
+html[data-direction="sticker"] .bg-seal-fill, html[data-direction="sticker"] .bg-ink { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+html[data-direction="sticker"] .bg-seal-fill:active, html[data-direction="sticker"] .bg-ink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+html[data-direction="sticker"] .shadow-\[0_1px_0_var\(--line\)\,0_12px_30px_-18px_rgba\(20\,20\,19\,0\.35\)\] { box-shadow: 6px 6px 0 var(--ink); }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { LandingLamp, LandingSticker, LandingWashi } from "@/components/landing";
 import { DemoExam } from "@/components/DemoExam";
 
 const TECHNIQUES = [
@@ -17,7 +19,7 @@ const STRATEGY = [
   ["Mistake journal", "Misses are logged with a root cause and re-tested on Day 1, 3 and 7."],
 ];
 
-export default function Home() {
+function Current() {
   return (
     <div className="min-h-dvh">
       <header className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-4 sm:px-6">
@@ -67,4 +69,12 @@ export default function Home() {
       <footer className="mx-auto max-w-5xl border-t border-line px-4 py-6 text-sm text-muted sm:px-6">Musubi · 結 “to tie, to bind, to connect”</footer>
     </div>
   );
+}
+
+export default async function Home() {
+  const dir = (await cookies()).get("dir")?.value;
+  if (dir === "washi") return <LandingWashi />;
+  if (dir === "lamp") return <LandingLamp />;
+  if (dir === "sticker") return <LandingSticker />;
+  return <Current />;
 }
