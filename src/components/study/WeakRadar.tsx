@@ -26,7 +26,7 @@ export function WeakRadar({ topics }: { topics: Topic[] }) {
         {t.map((x) => (
           <li key={x.topic} className="text-sm">
             <div className="flex items-baseline gap-2"><span className="min-w-0 flex-1 truncate">{x.topic}</span><span className="text-xs text-muted tabular-nums">{x.attempts} tried · {Math.round(x.error_rate * 100)}% missed</span></div>
-            <div className="mt-1 h-1.5 rounded-full bg-line"><div className="h-full rounded-full bg-seal" style={{ width: `${Math.round(x.error_rate * 100)}%` }} /></div>
+            <div className="mt-1 h-1.5 rounded-full bg-track"><div className="h-full rounded-full bg-seal" style={{ width: `${Math.round(x.error_rate * 100)}%` }} /></div>
           </li>
         ))}
       </ul>

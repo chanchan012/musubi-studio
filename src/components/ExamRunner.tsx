@@ -142,9 +142,8 @@ export function ExamRunner({ title, questions, submit, onTagCause, embedded }: P
       <main className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
         <div className="mx-auto max-w-2xl">
           <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted">
-            {q.blueprint && <span className="rounded-sm bg-card px-2 py-0.5 ring-1 ring-line">{q.blueprint}</span>}
-            {q.difficulty && <span className="rounded-sm bg-card px-2 py-0.5 capitalize ring-1 ring-line">{q.difficulty}</span>}
-            {a.flagged && <span className="rounded-sm bg-seal/10 px-2 py-0.5 text-seal-ink ring-1 ring-seal/40">Flagged for Pass 2</span>}
+            <span className="capitalize">{[q.blueprint, q.difficulty].filter(Boolean).join(" · ")}</span>
+            {a.flagged && <span className="font-semibold text-seal-ink">Flagged for Pass 2</span>}
           </div>
           <p className="text-lg leading-relaxed">{q.stem}</p>
 

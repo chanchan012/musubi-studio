@@ -70,7 +70,7 @@ export default async function Dashboard() {
               <p className="text-xs uppercase tracking-widest text-muted">Due today</p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">{dueTotal}</p>
               <p className="text-xs text-muted tabular-nums">{freshTotal} new cards waiting</p>
-              <Link href="/study" className={`mt-3 inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium ${dueTotal + freshTotal ? "bg-ink text-paper" : "pointer-events-none bg-line text-muted"}`}>Start studying</Link>
+              <Link href="/study" className={`mt-3 inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium ${dueTotal + freshTotal ? "bg-ink text-paper" : "pointer-events-none bg-track text-muted"}`}>Start studying</Link>
             </div>
             <div className="rounded-xl border border-line bg-card p-4 sm:col-span-2">
               <p className="mb-3 text-xs uppercase tracking-widest text-muted">Mastery ladder</p>
@@ -99,7 +99,7 @@ export default async function Dashboard() {
                   <li key={deck.id} className="rounded-xl border border-line bg-card p-4">
                     <div className="flex items-start gap-2">
                       <h2 className="min-w-0 flex-1 truncate font-medium">{deck.title}</h2>
-                      <span className="rounded-sm border border-line px-1.5 py-0.5 text-[11px] capitalize text-muted">{role}</span>
+                      <span className="text-xs capitalize text-muted">{role}</span>
                     </div>
                     <p className="mt-1 text-sm text-muted tabular-nums">{items} items · {mcqs} questions</p>
                     <p className="mt-1 text-sm tabular-nums"><span className="font-medium">{dueByDeck.get(deck.id)?.due ?? 0}</span> due · <span className="text-muted">{dueByDeck.get(deck.id)?.fresh ?? 0} new</span></p>
