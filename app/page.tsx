@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { LandingLamp, LandingSticker, LandingWashi } from "@/components/landing";
+import { LandingFusion, LandingLamp, LandingSticker, LandingWashi } from "@/components/landing";
 import { DemoExam } from "@/components/DemoExam";
 
 const TECHNIQUES = [
@@ -74,6 +74,7 @@ function Current() {
 export default async function Home() {
   const dir = (await cookies()).get("dir")?.value;
   if (dir === "washi") return <LandingWashi />;
+  if (dir === "fusion") return <LandingFusion />;
   if (dir === "lamp") return <LandingLamp />;
   if (dir === "sticker") return <LandingSticker />;
   return <Current />;

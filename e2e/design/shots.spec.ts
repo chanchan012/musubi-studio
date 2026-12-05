@@ -15,7 +15,9 @@ for (const dir of DIRS) for (const [vp, size] of Object.entries(VPS)) {
     const shot = async (name: string, full = false) => { await page.waitForTimeout(500); await page.screenshot({ path: `${OUT}/${dir}/${name}-${vp}.png`, fullPage: full }); };
 
     await page.goto("/", { waitUntil: "load" }); await shot("1-landing", true);
-    await page.goto("/dashboard", { waitUntil: "load" }); await shot("2-dashboard", true);
+    await page.setViewportSize({ width: size.width, height: vp === "mobile" ? 1900 : 1250 });
+    await page.goto("/dashboard", { waitUntil: "load" }); await shot("2-dashboard");
+    await page.setViewportSize(size);
     await page.goto(`/study/${D1}`, { waitUntil: "load" }); await page.keyboard.press("Space"); await shot("3-study");
     await page.goto(`/exam/${D1}`, { waitUntil: "load" });
     const opt = page.getByRole("radio").first(); if (await opt.count()) await opt.click();

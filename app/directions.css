@@ -55,3 +55,25 @@ html[data-direction="sticker"] .rounded-xl { box-shadow: 4px 4px 0 var(--ink); }
 html[data-direction="sticker"] .bg-seal-fill, html[data-direction="sticker"] .bg-ink { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
 html[data-direction="sticker"] .bg-seal-fill:active, html[data-direction="sticker"] .bg-ink:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 html[data-direction="sticker"] .shadow-\[0_1px_0_var\(--line\)\,0_12px_30px_-18px_rgba\(20\,20\,19\,0\.35\)\] { box-shadow: 6px 6px 0 var(--ink); }
+
+/* D · Hanko Pop — Washi's paper, serif and vermilion seal + Sticker's ink outlines, offset shadows and pastel tabs */
+html[data-direction="fusion"] {
+  color-scheme: light;
+  --paper: #f6f0e3; --ink: #1c1a16; --card: #fffcf5; --line: #1c1a16; --muted: #5e5749;
+  --seal: #c23b22; --seal-ink: #a82e17; --seal-fill: #b8321b; --sage: #2f6b4a; --sage-fill: #2f6b4a;
+  --c-lemon: #f7d96b; --c-sky: #b4d6ea; --c-mint: #bfe3cb; --c-lilac: #d6cbee; --c-blush: #f5bfae;
+  --font-display: "Fraunces Variable", Georgia, serif; --font-body: "Instrument Sans Variable", system-ui, sans-serif;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 16px;
+}
+html[data-direction="fusion"] h1 { font-weight: 640; letter-spacing: -0.03em; line-height: 1.04; font-variation-settings: "opsz" 144; }
+html[data-direction="fusion"] h2, html[data-direction="fusion"] h3 { font-weight: 650; letter-spacing: -0.015em; }
+html[data-direction="fusion"] .border { border-width: 1.5px; }
+html[data-direction="fusion"] .rounded-xl { box-shadow: 3px 3px 0 var(--ink); }
+html[data-direction="fusion"] :is(a,button).bg-seal-fill, html[data-direction="fusion"] :is(a,button).bg-ink { border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+html[data-direction="fusion"] :is(a,button).bg-seal-fill:hover:not(:disabled), html[data-direction="fusion"] :is(a,button).bg-ink:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+html[data-direction="fusion"] :is(a,button).bg-seal-fill:active:not(:disabled), html[data-direction="fusion"] :is(a,button).bg-ink:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+html[data-direction="fusion"] .bg-ink { color: var(--paper); }
+html[data-direction="fusion"] .shadow-\[0_1px_0_var\(--line\)\,0_12px_30px_-18px_rgba\(20\,20\,19\,0\.35\)\] { box-shadow: 5px 5px 0 var(--ink); }
+html[data-direction="fusion"] .tabular, html[data-direction="fusion"] .tabular-nums { font-variant-numeric: tabular-nums; }
+html[data-direction="fusion"] .bg-line { background-color: #e4dac4; }
+html[data-direction="fusion"] .rounded-full.bg-line { box-shadow: inset 0 0 0 1.5px var(--ink); }
