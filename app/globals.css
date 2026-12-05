@@ -1,16 +1,42 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/instrument-sans";
 
+/* Hanko — warm paper, sumi ink, one vermilion seal. Ink outlines; offset shadow only where an action lives. */
 :root {
-  --paper: #faf8f5; --ink: #141413; --seal: #d94e34; --sage: #2e7d5b;
-  --seal-ink: #b8381f; /* vermilion that passes AA as text on paper */ --seal-fill: #b8381f; /* button fill under white text */ --sage-fill: #2e7d5b;
-  --card: #ffffff; --line: #e4dfd6; --muted: #6b675f;
+  color-scheme: light;
+  --paper: #f6f0e3; --ink: #1c1a16; --card: #fffcf5; --line: #1c1a16; --track: #e4dac4; --muted: #5e5749; --shadow: #1c1a16;
+  --seal: #c23b22; --seal-ink: #a82e17; --seal-fill: #b8321b; --sage: #2f6b4a; --sage-fill: #2f6b4a;
+  --font-display: "Fraunces Variable", "Hiragino Mincho ProN", Georgia, serif;
+  --font-body: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #121316; --ink: #eceae4; --card: #1a1b20; --line: #2a2c33; --muted: #9a978f; --seal-ink: #f0765d; }
+  :root {
+    color-scheme: dark;
+    --paper: #14130f; --ink: #efe9da; --card: #1c1a15; --line: #4a463a; --track: #2b2820; --muted: #aaa391; --shadow: #000;
+    --seal: #e0583e; --seal-ink: #f0765d; --seal-fill: #b8321b; --sage: #6fc29a; --sage-fill: #2f6b4a;
+  }
 }
 @theme inline {
   --color-paper: var(--paper); --color-ink: var(--ink); --color-seal: var(--seal); --color-seal-ink: var(--seal-ink); --color-seal-fill: var(--seal-fill); --color-sage-fill: var(--sage-fill);
-  --color-sage: var(--sage); --color-card: var(--card); --color-line: var(--line); --color-muted: var(--muted);
+  --color-sage: var(--sage); --color-card: var(--card); --color-line: var(--line); --color-track: var(--track); --color-muted: var(--muted);
+  --radius-lg: 0.5rem; --radius-xl: 0.75rem; --radius-2xl: 1rem;
 }
+@utility shadow-hard { box-shadow: 4px 4px 0 var(--shadow); }
+
 html, body { background: var(--paper); color: var(--ink); }
-body { font-family: ui-serif, "Hiragino Mincho ProN", Georgia, serif; font-variant-numeric: tabular-nums; }
+body { font-family: var(--font-body); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+h1 { font-weight: 640; letter-spacing: -0.03em; line-height: 1.04; font-variation-settings: "opsz" 144; }
+h2, h3 { font-weight: 650; letter-spacing: -0.015em; }
+::selection { background: var(--seal); color: #fff; }
+:focus-visible { outline: 2px solid var(--seal-ink); outline-offset: 2px; }
+.border { border-width: 1.5px; }
+
+/* Primary actions: a pressed-paper stamp */
+:is(a, button).bg-seal-fill, :is(a, button).bg-ink {
+  border: 1.5px solid var(--line); box-shadow: 2px 2px 0 var(--shadow); transition: transform 80ms, box-shadow 80ms;
+}
+:is(a, button).bg-seal-fill:hover:not(:disabled), :is(a, button).bg-ink:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
+:is(a, button).bg-seal-fill:active:not(:disabled), :is(a, button).bg-ink:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow); }
+@media (prefers-reduced-motion: reduce) { :is(a, button).bg-seal-fill, :is(a, button).bg-ink { transition: none; } }

@@ -1,13 +1,13 @@
 import { BUCKETS, BUCKET_LABELS, type Bucket } from "@/lib/leitner";
 
-const TONE: Record<Bucket, string> = { new: "bg-line", learning: "bg-seal", consolidating: "bg-ink", board_ready: "bg-sage" };
+const TONE: Record<Bucket, string> = { new: "bg-track", learning: "bg-seal", consolidating: "bg-ink", board_ready: "bg-sage" };
 
 /** Four-rung mastery ladder: share of cards in each bucket, as a stacked bar plus a legend with counts. */
 export function MasteryLadder({ counts }: { counts: Record<Bucket, number> }) {
   const total = BUCKETS.reduce((n, b) => n + counts[b], 0);
   return (
     <div>
-      <div className="flex h-3 w-full overflow-hidden rounded-full bg-line" role="img"
+      <div className="flex h-3 w-full overflow-hidden rounded-full bg-track" role="img"
         aria-label={BUCKETS.map((b) => `${BUCKET_LABELS[b]} ${counts[b]}`).join(", ")}>
         {total > 0 && BUCKETS.map((b) => counts[b] > 0 && <div key={b} className={TONE[b]} style={{ width: `${(counts[b] / total) * 100}%` }} />)}
       </div>
