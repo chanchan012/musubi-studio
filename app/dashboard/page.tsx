@@ -1,3 +1,4 @@
+import { InstallButton } from "@/components/InstallButton";
 import Link from "next/link";
 import { currentUserId } from "@/server/identity";
 import { redirect } from "next/navigation";
@@ -60,6 +61,7 @@ export default async function Dashboard() {
         <Link href="/" className="flex items-center gap-2 font-semibold"><span aria-hidden className="text-xl text-seal-ink">結</span> Musubi</Link>
         <nav className="ml-auto flex items-center gap-3 text-sm">
           <Link href="/community" className="rounded-lg px-3 py-2 hover:bg-card">Community</Link>
+          <InstallButton />
           <UserButton />
         </nav>
       </header>
