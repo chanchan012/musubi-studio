@@ -142,10 +142,10 @@ export function StudyClient({ deckId, title }: { deckId?: string; title: string 
         </p>
       </header>
 
-      <nav className="flex gap-1 overflow-x-auto border-b border-line px-4 py-2 sm:px-6" aria-label="Study mode">
+      <nav className="flex gap-0.5 overflow-x-auto border-b border-line px-3 py-2 sm:gap-1 sm:px-6" aria-label="Study mode">
         {MODES.map((m) => (
           <button key={m.id} onClick={() => setMode(m.id)} aria-pressed={mode === m.id}
-            className={`min-h-10 shrink-0 rounded-lg px-3 text-sm ${mode === m.id ? "bg-ink font-medium text-paper" : "hover:bg-card"}`}>{m.label}</button>
+            className={`min-h-10 shrink-0 rounded-lg px-2.5 text-sm sm:px-3 ${mode === m.id ? "bg-ink font-medium text-paper" : "hover:bg-card"}`}>{m.label}</button>
         ))}
       </nav>
 
