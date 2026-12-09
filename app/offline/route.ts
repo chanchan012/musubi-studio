@@ -1,4 +1,5 @@
-<!doctype html>
+/** Self-contained offline fallback (no external CSS/JS) so it renders with no network. Precached by public/sw.js. */
+const HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Musubi</title>
 <style>
 :root{color-scheme:light dark;--paper:#f6f0e3;--ink:#1c1a16;--muted:#5e5749;--seal:#b8321b}
@@ -13,3 +14,10 @@ button{font:inherit;font-weight:600;padding:.7rem 1.1rem;border-radius:.5rem;bor
 <p>Musubi needs a connection to load decks and save your reviews. Reconnect and try again — nothing you’ve already saved is lost.</p>
 <button onclick="location.reload()">Try again</button>
 </main></body></html>
+`;
+
+export const dynamic = "force-static";
+
+export function GET() {
+  return new Response(HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+}

@@ -14,7 +14,7 @@ test("service worker and offline page are served", async ({ request }) => {
   const sw = await request.get("/sw.js");
   expect(sw.status()).toBe(200);
   expect(sw.headers()["content-type"]).toContain("javascript");
-  expect((await request.get("/offline.html")).status()).toBe(200);
+  expect((await request.get("/offline")).status()).toBe(200);
 });
 
 test("service worker registers and shows the offline page when the network drops", async ({ page, context }) => {

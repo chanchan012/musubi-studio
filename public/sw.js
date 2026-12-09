@@ -1,9 +1,9 @@
 /* Musubi service worker: installable shell + offline fallback. Deliberately does NOT cache API responses or
    signed-in pages (they hold personal study data and would go stale). Bump VERSION to invalidate caches. */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC = `musubi-static-${VERSION}`;
 const SHELL = `musubi-shell-${VERSION}`;
-const OFFLINE_URL = "/offline.html";
+const OFFLINE_URL = "/offline";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll([OFFLINE_URL, "/icons/icon-192.png"])).then(() => self.skipWaiting()));
